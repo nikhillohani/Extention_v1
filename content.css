@@ -1,0 +1,314 @@
+/* ============================================================
+   Inspect Tool — Content Styles
+   All classes prefixed with "it-" to avoid conflicts
+   ============================================================ */
+
+/* ── Overlay highlight box ── */
+.it-overlay {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  z-index: 2147483640;
+  border-radius: 3px;
+  transition: left .07s ease, top .07s ease, width .07s ease, height .07s ease;
+  border: 2px solid #5b8def;
+  background: rgba(91,141,239,0.12);
+}
+.it-overlay.it-active { display: block; }
+
+/* ── Tooltip tag label ── */
+.it-tooltip {
+  display: none;
+  position: fixed;
+  z-index: 2147483645;
+  padding: 4px 10px;
+  background: #1a1d27;
+  color: #e8eaf0;
+  font-family: 'SF Mono','Fira Code','Cascadia Code',monospace !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.15);
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  white-space: nowrap;
+  line-height: 1.4 !important;
+}
+
+/* ── Action panel ── */
+.it-panel {
+  display: none;
+  position: absolute;
+  z-index: 2147483644;
+  width: 280px;
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
+}
+.it-panel.it-panel-show { display: block; }
+
+/* ── Panel header ── */
+.it-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* ── Badge ── */
+.it-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-family: 'SF Mono',monospace !important;
+  letter-spacing: 0.02em;
+}
+.it-badge-el  { background: rgba(91,141,239,0.15); color: #5b8def; border: 1px solid rgba(91,141,239,0.3); }
+.it-badge-vid { background: rgba(251,191,36,0.14); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+
+/* ── Close button ── */
+.it-close {
+  background: none !important;
+  border: none !important;
+  color: #555b73 !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  width: 24px; height: 24px;
+  border-radius: 50% !important;
+  display: flex; align-items: center; justify-content: center;
+  transition: color .15s, background .15s !important;
+  padding: 0 !important;
+}
+.it-close:hover { color: #e8eaf0 !important; background: rgba(255,255,255,0.08) !important; }
+
+/* ── Text preview ── */
+.it-preview {
+  font-size: 12px !important;
+  color: #8b90a4 !important;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.06);
+  max-height: 60px;
+  overflow: hidden;
+  line-height: 1.5 !important;
+  font-style: italic;
+}
+
+/* ── Image preview ── */
+.it-img-preview {
+  width: 100% !important;
+  max-height: 100px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+  margin-bottom: 8px !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  display: block !important;
+}
+
+/* ── Color row ── */
+.it-color-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.it-swatch {
+  width: 22px; height: 22px;
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.15);
+  flex-shrink: 0;
+  display: inline-block;
+}
+.it-color-lbl {
+  font-family: 'SF Mono',monospace !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #e8eaf0 !important;
+}
+
+/* ── Action buttons ── */
+.it-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 9px 12px !important;
+  margin-bottom: 5px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  background: rgba(255,255,255,0.04) !important;
+  color: #e8eaf0 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background .13s, border-color .13s !important;
+  text-align: left !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+.it-btn:hover { background: rgba(255,255,255,0.09) !important; }
+.it-btn:active { transform: scale(0.98) !important; }
+.it-btn svg { flex-shrink: 0; }
+
+.it-btn-copy { border-color: rgba(91,141,239,0.3) !important; color: #7da8f4 !important; }
+.it-btn-copy:hover { background: rgba(91,141,239,0.12) !important; }
+
+.it-btn-dl { border-color: rgba(52,211,153,0.3) !important; color: #34d399 !important; }
+.it-btn-dl:hover { background: rgba(52,211,153,0.12) !important; }
+
+.it-btn-col { border-color: rgba(167,139,250,0.3) !important; color: #a78bfa !important; }
+.it-btn-col:hover { background: rgba(167,139,250,0.12) !important; }
+
+.it-btn span { flex: 1; }
+
+/* ── Font info row ── */
+.it-font-row {
+  padding: 7px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 8px;
+}
+.it-font-name {
+  font-family: 'SF Mono', monospace !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #e8eaf0 !important;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.it-font-meta {
+  font-size: 11px !important;
+  color: #8b90a4 !important;
+  font-family: -apple-system, sans-serif !important;
+}
+
+/* ── Font buttons ── */
+.it-btn-font { border-color: rgba(251,191,36,0.3) !important; color: #fbbf24 !important; }
+.it-btn-font:hover { background: rgba(251,191,36,0.10) !important; }
+
+/* ── Streaming video hint + yt-dlp UI ── */
+.it-stream-hint {
+  padding: 9px 10px;
+  margin-bottom: 7px;
+  background: rgba(251,191,36,0.07);
+  border: 1px solid rgba(251,191,36,0.2);
+  border-radius: 8px;
+}
+.it-ytdlp-title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #fbbf24 !important;
+  margin-bottom: 6px;
+  font-family: -apple-system, sans-serif !important;
+}
+.it-ytdlp-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.it-ytdlp-step {
+  font-size: 11px !important;
+  color: #8b90a4 !important;
+  line-height: 1.5 !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: -apple-system, sans-serif !important;
+}
+.it-ytdlp-step code {
+  font-family: 'SF Mono', monospace !important;
+  font-size: 10px !important;
+  background: rgba(255,255,255,0.08);
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #e8eaf0 !important;
+}
+.it-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(251,191,36,0.2);
+  color: #fbbf24 !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-family: monospace !important;
+}
+/* Command preview box */
+.it-cmd-box {
+  font-family: 'SF Mono', 'Fira Code', monospace !important;
+  font-size: 10.5px !important;
+  color: #34d399 !important;
+  background: rgba(52,211,153,0.06);
+  border: 1px solid rgba(52,211,153,0.2);
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin-bottom: 7px;
+  word-break: break-all;
+  line-height: 1.5 !important;
+  user-select: all;
+}
+
+/* ── Separator ── */
+.it-sep {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 6px 0;
+}
+
+/* ── Font info row ── */
+.it-font-row {
+  padding: 7px 10px;
+  background: rgba(251,191,36,0.06);
+  border-radius: 7px;
+  border: 1px solid rgba(251,191,36,0.15);
+  margin-bottom: 8px;
+}
+.it-font-name {
+  font-family: 'SF Mono', 'Fira Code', monospace !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #fbbf24 !important;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.it-font-meta {
+  font-size: 11px !important;
+  color: #8b90a4 !important;
+  font-family: -apple-system, sans-serif !important;
+}
+
+/* ── Font buttons ── */
+.it-btn-font { border-color: rgba(251,191,36,0.3) !important; color: #fbbf24 !important; }
+.it-btn-font:hover { background: rgba(251,191,36,0.10) !important; }
+
+/* ── Empty state ── */
+.it-empty {
+  font-size: 12.5px !important;
+  color: #555b73 !important;
+  text-align: center;
+  padding: 14px 0 6px;
+  line-height: 1.6 !important;
+}
